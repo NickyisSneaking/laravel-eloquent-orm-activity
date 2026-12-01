@@ -36,3 +36,15 @@
     transform: rotate(360deg);
   }
 }
+  .product-form { max-width: 600px; margin: 0 auto; text-align: left; }
+.product-form input[type="text"],
+.product-form input[type="number"],
+.product-form textarea {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 8px; margin-bottom: 8px;
+}
+.product-form button {
+  width: 100%; padding: 12px; margin-top: 12px;
+  background: #2e9e5b; color: #fff; border: 0; cursor: pointer;
+
+}

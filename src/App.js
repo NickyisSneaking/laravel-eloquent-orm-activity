@@ -1,41 +1,26 @@
 import logo from './logo.svg';
-import './App.css';
-import Button from './component/Button';
-import Card from './component/ui/Card';
-import Counter from './component/ui/Counter';
-import List from './component/ui/List';
-import Post from './component/ui/Post';
+import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./component/Navbar";
+import Home from "./pages/Home";
+import ProductForm from "./component/ProductForm";
+import ProductCatalog from "./component/ProductCatalog";
 
-//work on the counter component
+console.log({ Navbar, Home, ProductForm, ProductCatalog});
 function App() {
   return (
-    <div className="App">
-    <h1>Welcome to React</h1>
-    <Button />
-    <Card 
-      name = "Card Name"
-      description = "Card Description"
-    />
-    <Card
-      name = "Jak"
-      description = "Jak Description"
-    />
-
-      <div style={{ marginTop: '20px' }}>
-        <h3>Interactive Counter:</h3>
-        <Counter />
+    <BrowserRouter>
+      <Navbar />
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/product" element={<ProductCatalog />} />
+          <Route path="/product/create" element={<ProductForm />} />
+          <Route path="/about" element={<h2>About Me</h2>} />
+          <Route path="/product/:id/edit" element={<ProductForm />} />
+        </Routes>
       </div>
-
-      <div style={{ marginTop: '20px' }}>
-        <h3>User List:</h3>
-        <List />
-      </div>
-
-      <div style={{ marginTop: '20px' }}>
-        <h3>Posts Feed:</h3>
-        <Post />
-      </div>
-    </div>
+    </BrowserRouter>
   );
 }
 
