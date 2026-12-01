@@ -18,7 +18,8 @@ Route::apiResource('categories', CategoryController::class); //api resource for 
 //grouping the api routes for version 1 of the api, this is to make sure that the api routes are versioned and can be easily maintained in the future.
 Route::get('/posts', [PostController::class, 'index']);
 Route::post('/posts', [PostController::class, 'store']);
-
+Route::get('products/trashed', [ProductController::class, 'trashed']);
+Route::post('products/{id}/restore', [ProductController::class, 'restore']);
 
 Route::post('/', function () {
     return view('welcome');

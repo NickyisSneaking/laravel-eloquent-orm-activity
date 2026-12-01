@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public function products()
     {
@@ -19,16 +20,13 @@ class Product extends Model
 
     //this tells laravel which attributes are mass assignable
     //example products = Product::create(['name' => 'Hammer', 'slug' => 'hammer', 'category' => 'Tools', 'price' => 19.99, 'quantity' => 100, 'status' => 'Available']);
+
     protected $fillable = [
-        'category_id',
-        'name', 
-        'slug',
-        'category',
-        'price',
-        'quantity',
-        'status',
-        'description',
+        'category_id', 'code', 'name', 'slug', 'category',
+        'price', 'cost', 'quantity', 'status', 'description',
+        'manufacturer', 'image',
     ];
+
     public function orders()
     {
         return $this->belongsToMany(Order::class, 'order_product')->withPivot('quantity')
