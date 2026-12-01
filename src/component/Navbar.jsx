@@ -12,6 +12,7 @@ export default function Navbar() {
     <nav style={{ display: "flex", alignItems: "center", padding: "12px 24px", borderBottom: "1px solid #ddd" }}>
       <strong style={{ marginRight: "auto" }}>React</strong>
       <NavLink to="/" end style={link}>Home</NavLink>
+      <NavLink to="/dashboard" style={link}>Dashboard</NavLink>
       <NavLink to="/product" end style={link}>Product Catalog</NavLink>
       <NavLink to="/product/create" style={link}>Add Product</NavLink>
       <NavLink to="/about" style={link}>About Me</NavLink>

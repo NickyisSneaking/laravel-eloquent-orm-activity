@@ -14,3 +14,4 @@ export const updateProduct = (id, formData) => {
   return api.post(`/products/${id}`, formData);
 };
 export const deleteProduct = (id) => api.delete(`/products/${id}`);
+export const getDashboard = () => api.get("/dashboard");
