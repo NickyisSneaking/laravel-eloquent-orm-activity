@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PayrollController;
 use App\Http\Controllers\HumanResource;
 use App\Http\Controllers\ProductController;
@@ -20,6 +21,7 @@ Route::get('/posts', [PostController::class, 'index']);
 Route::post('/posts', [PostController::class, 'store']);
 Route::get('products/trashed', [ProductController::class, 'trashed']);
 Route::post('products/{id}/restore', [ProductController::class, 'restore']);
+Route::get('dashboard', [DashboardController::class, 'index']);
 
 Route::post('/', function () {
     return view('welcome');
